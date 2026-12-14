@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b14">
+<title>Nova Store | نوفا ستور</title>
+<style>
+:root{--bg:#070b14;--panel:#0e1728;--panel2:#101e34;--blue:#168cff;--cyan:#55d7ff;--text:#f4f8ff;--muted:#9aabc2;--line:#1d3150}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#123b69 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#070b14eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-size:23px;font-weight:900;letter-spacing:.4px}.logo b{color:var(--cyan)}.links{display:flex;gap:24px;color:var(--muted);font-size:14px}.links a:hover{color:white}
+.cart{border:1px solid #24548a;background:#102541;color:white;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:bold}
+.hero{padding:76px 0 55px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.tag{display:inline-flex;border:1px solid #1b5689;background:#0c2440;color:#8edbff;border-radius:30px;padding:8px 13px;font-size:13px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.12;margin:18px 0}.gradient{background:linear-gradient(90deg,#fff,#58caff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:17px;line-height:1.9;max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{display:inline-block;border:0;border-radius:12px;padding:13px 20px;background:linear-gradient(100deg,#0878e9,#24b5ed);color:#fff;font-weight:bold;cursor:pointer}.btn.secondary{background:#111e31;border:1px solid var(--line)}
+.orb{min-height:285px;border:1px solid #20558c;border-radius:28px;background:radial-gradient(circle at 50% 45%,#174e86 0,#102844 32%,#0b1424 70%);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 25px 90px #006dff22}
+.orb:before,.orb:after{content:"";position:absolute;border:1px solid #5acaff55;border-radius:50%;width:220px;height:220px;transform:rotate(-28deg) scaleX(1.5)}
+.orb:after{width:160px;height:160px;transform:rotate(35deg) scaleX(1.7)}
+.nova{font-size:100px;font-weight:1000;color:#dff7ff;text-shadow:0 0 25px #37bfff,0 0 70px #0878e9;z-index:1}
+section{padding:34px 0 55px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:22px}
+h2{font-size:27px;margin:0 0 8px}.section-head p{color:var(--muted);margin:0;font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.filter{background:#0c1728;border:1px solid var(--line);color:#b9c8dc;padding:9px 14px;border-radius:30px;cursor:pointer}
+.filter.active{background:#123c66;border-color:#238ee9;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(160deg,#101d31,#0b1220);border:1px solid var(--line);border-radius:19px;padding:17px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#2679bd}
+.thumb{height:145px;border-radius:13px;background:radial-gradient(circle at 50% 35%,#1d6bb0,#10233e 62%,#0b1423);display:grid;place-items:center;font-size:48px;margin-bottom:15px}
+.kind{color:#65cfff;font-size:12px}.card h3{margin:8px 0;font-size:18px}.desc{color:var(--muted);font-size:13px;line-height:1.7;min-height:42px}
+.buyrow{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:8px}.price{font-size:19px;font-weight:900}.buy{background:#123b63;border:1px solid #226eb0;color:white;border-radius:10px;padding:9px 12px;cursor:pointer}
+.note{border:1px solid #25476b;background:#0c1b2d;border-radius:15px;padding:16px;color:#b9c9dc;line-height:1.8;font-size:13px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+.toast{position:fixed;bottom:20px;left:20px;background:#123b63;border:1px solid #348bd0;color:white;padding:12px 17px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:48px}.orb{min-height:210px}.nova{font-size:75px}.grid{grid-template-columns:repeat(2,1fr)}.links{display:none}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#"><b>NOVA</b> STORE</a>
+  <nav class="links"><a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#about">عن المتجر</a></nav>
+  <button class="cart" onclick="showCart()">🛒 السلة <span id="count">0</span></button>
+</div></header>
+<main>
+<div class="wrap">
+  <section class="hero" id="home">
+    <div>
+      <span class="tag">✦ عالم الألعاب يبدأ من هنا</span>
+      <h1>ارتقِ بتجربتك مع<br><span class="gradient">Nova Store</span></h1>
+      <p>وجهتك للمنتجات الرقمية وملحقات الألعاب. تصفّح، اختر اللي يناسبك، وخلك جاهز للمرحلة الجاية.</p>
+      <div class="actions"><a class="btn" href="#products">تصفح المنتجات</a><a class="btn secondary" href="#about">اعرف المزيد</a></div>
+    </div>
+    <div class="orb"><div class="nova">N</div></div>
+  </section>
+
+  <section id="products">
+    <div class="section-head"><div><h2>منتجات المتجر</h2><p>نماذج تجريبية — عدّل الأسماء والأسعار قبل النشر.</p></div></div>
+    <div class="filters">
+      <button class="filter active" onclick="filterProducts('all',this)">الكل</button>
+      <button class="filter" onclick="filterProducts('digital',this)">منتجات رقمية</button>
+      <button class="filter" onclick="filterProducts('gear',this)">أغراض الألعاب</button>
+      <button class="filter" onclick="filterProducts('cards',this)">بطاقات شحن</button>
+    </div>
+    <div class="grid" id="grid">
+      <article class="card" data-type="digital"><div class="thumb">🎮</div><span class="kind">منتج رقمي</span><h3>باقة ألعاب رقمية</h3><p class="desc">أضف وصف المنتج والتفاصيل وشروط الاستخدام بوضوح.</p><div class="buyrow"><span class="price">ابتداءً من 25 ر.س</span><button class="buy" onclick="addToCart('باقة ألعاب رقمية')">أضف للسلة +</button></div></article>
+      <article class="card" data-type="gear"><div class="thumb">🎧</div><span class="kind">ملحقات ألعاب</span><h3>سماعة قيمنق</h3><p class="desc">سماعة للألعاب — أضف الموديل والمواصفات الفعلية.</p><div class="buyrow"><span class="price">99 ر.س</span><button class="buy" onclick="addToCart('سماعة قيمنق')">أضف للسلة +</button></div></article>
+      <article class="card" data-type="cards"><div class="thumb">💳</div><span class="kind">بطاقات شحن</span><h3>بطاقة متجر ألعاب</h3><p class="desc">اختر الفئة والمنطقة المتوافقة قبل عرض البطاقة للبيع.</p><div class="buyrow"><span class="price">50 ر.س</span><button class="buy" onclick="addToCart('بطاقة متجر ألعاب')">أضف للسلة +</button></div></article>
+      <article class="card" data-type="digital"><div class="thumb">✨</div><span class="kind">منتج رقمي</span><h3>إضافة داخل اللعبة</h3><p class="desc">اكتب اسم اللعبة والمنصة ومحتوى المنتج بدقة.</p><div class="buyrow"><span class="price">ابتداءً من 15 ر.س</span><button class="buy" onclick="addToCart('إضافة داخل اللعبة')">أضف للسلة +</button></div></article>
+      <article class="card" data-type="gear"><div class="thumb">⌨️</div><span class="kind">ملحقات ألعاب</span><h3>كيبورد قيمنق</h3><p class="desc">أضف نوع الاتصال والتخطيط واللغة وحالة المنتج.</p><div class="buyrow"><span class="price">149 ر.س</span><button class="buy" onclick="addToCart('كيبورد قيمنق')">أضف للسلة +</button></div></article>
+      <article class="card" data-type="digital"><div class="thumb">🕹️</div><span class="kind">حسابات مصرح بنقلها</span><h3>منتج حساب ألعاب</h3><p class="desc">اعرض فقط الحسابات التي تملكها ويُسمح بنقلها وفق شروط المنصة.</p><div class="buyrow"><span class="price">حسب المنتج</span><button class="buy" onclick="addToCart('منتج حساب ألعاب')">أضف للسلة +</button></div></article>
+    </div>
+  </section>
+  <section id="about">
+    <div class="section-head"><div><h2>تسوّق بثقة</h2><p>معلومات واضحة قبل إتمام أي طلب.</p></div></div>
+    <div class="note">هذه نسخة تصميم أولية. السلة تجريبية ولا تنفّذ دفعًا أو طلبات حقيقية. قبل إطلاق المتجر، أضف بيانات التواصل وسياسة الاسترجاع ووسيلة دفع آمنة. لا تطلب من العملاء كلمات مرور حساباتهم أو رموز التحقق؛ استخدم طرق تسليم آمنة ومتوافقة مع شروط المنصات.</div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">© 2026 Nova Store — جميع الحقوق محفوظة.</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+let cart=[];
+function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+function addToCart(name){cart.push(name);document.getElementById('count').textContent=cart.length;notify('تمت إضافة '+name+' إلى السلة')}
+function showCart(){if(!cart.length){notify('السلة فارغة حاليًا');return}notify('في السلة '+cart.length+' منتج: '+cart.join('، '))}
+function filterProducts(type,btn){document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.card').forEach(c=>c.style.display=(type==='all'||c.dataset.type===type)?'':'none')}
+</script>
+</body></html>
